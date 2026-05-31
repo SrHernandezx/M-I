@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Att: Jorge Hdz</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #F4E8D1;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Contenedor global */
+.sobre-container {
+    position: relative;
+    width: 380px;
+    height: 260px;
+    cursor: pointer;
+    transition: transform 0.8s cubic-bezier(.25,.8,.25,1);
+    
+}
+
+/* Texto del sobre */
+.texto-esquina {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.9);
+
+    z-index: 5; /* ⬅️ encima del sobre */
+    pointer-events: none; /* ⬅️ no interfiere con clic */
+
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out; /* ✨ fade */
+}
+
+/* Desaparece al abrir */
+.abierto .texto-esquina {
+    opacity: 0;
+}
+
+.abierto.sobre-container {
+    transform: translateY(-80px);
+}
+
+/* El sobre*/
+.sobre {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #270b0d;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    z-index: 2;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* Pestaña del sobre*/
+.tapa {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background:	#39191d;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transform-origin: top;
+    transition: transform 0.7s ease-in-out;
+    z-index: 3;
+}
+
+/* Contenedor de la hoja*/
+.mensaje {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.7s ease-in-out;
+    z-index: 1;
+    font-style: blod;
+}
+
+/* Hoja */
+.mensaje-contenido {
+    width: 85%;
+    height: 80%;
+    background:#7f6c72;
+    padding: 22px;
+    box-sizing: border-box;
+    border-radius: 2px;
+
+    text-align: center;
+    font-family: 'Dancing Script', 'Playfair Display', serif;
+    font-size: 20px;
+    line-height: 1.6;
+    color: #333;
+
+    overflow-y: auto;
+    scroll-behavior: smooth;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.mensaje-contenido::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+/* Animaciones guapas */
+.abierto .tapa {
+    transform: rotateX(180deg);
+}
+
+.abierto .mensaje {
+    opacity: 1;
+    transform: translateY(0);
+    z-index: 4;
+}
+
+/* Resposivoooo */
+
+@media (max-width: 600px) {
+
+    .sobre-container {
+        width: 90vw;
+        height: 60vw;
+        max-width: 340px;
+        max-height: 230px;
+    }
+
+    .texto-esquina {
+        font-size: 12px;
+        bottom: 10px;
+        right: 10px;
+    }
+
+    .abierto.sobre-container {
+        transform: translateY(-40px);
+    }
+
+    .mensaje-contenido {
+        width: 90%;
+        height: 85%;
+        padding: 16px;
+        font-size: 18px;
+    }
+}
+
+/* Para mas pequeños*/
+@media (max-width: 360px) {
+
+    .mensaje-contenido {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sobre-container" onclick="abrirSobre()">
+    <div class="tapa"></div>
+    <div class="sobre"></div>
+    <div class="texto-esquina">Para Aracely ❤️</div>
+
+
+    <div class="mensaje">
+        <div class="mensaje-contenido">
+            <p>
+                Flores para ti,<br><br>
+                tan sinceras como mi corazón,<br><br>
+                que siempre piensa en ti.<br><br>
+                ❤️❤️ ❤️❤️❤️
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+function abrirSobre() {
+    document.querySelector('.sobre-container')
+        .classList.toggle('abierto');
+}
+</script>
+
+</body>
+</html>
